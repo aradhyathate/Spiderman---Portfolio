@@ -1,107 +1,243 @@
-# 🕷️ Aradhya Thate — Spider-Man Interactive Portfolio
+<div align="center">
 
-An immersive, comic-themed personal portfolio engineered with **React 18**, **TypeScript**, **Vite**, **GSAP**, and **Tailwind CSS**.
+  # 🕷️ Aradhya Thate — Spider-Man Interactive Portfolio
 
-Featuring a signature **dual-layer cursor spotlight mask reveal**, **counter-intersecting kinetic marquee ribbons**, **physics-based silk pendulum animations**, and an **interactive technical skills matrix**.
+  <p align="center">
+    <strong>Creative Front-End Developer • UI/UX Designer • Jr. Java Developer • AI Undergraduate</strong>
+  </p>
+
+  <p align="center">
+    <a href="https://github.com/aradhyathate"><img src="https://img.shields.io/badge/GitHub-aradhyathate-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"></a>
+    <a href="https://www.linkedin.com/in/aradhya-thate-5a1848302/"><img src="https://img.shields.io/badge/LinkedIn-Aradhya_Thate-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
+    <a href="https://x.com/ThateAradhya"><img src="https://img.shields.io/badge/Twitter/X-@ThateAradhya-000000?style=for-the-badge&logo=x&logoColor=white" alt="Twitter"></a>
+    <a href="https://www.instagram.com/aradhya_thate_"><img src="https://img.shields.io/badge/Instagram-@aradhya_thate_-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram"></a>
+    <a href="mailto:thatearadhya@gmail.com"><img src="https://img.shields.io/badge/Email-thatearadhya@gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"></a>
+  </p>
+
+  <p align="center">
+    <img src="https://img.shields.io/badge/React_18-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React 18">
+    <img src="https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript">
+    <img src="https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite">
+    <img src="https://img.shields.io/badge/GSAP_ScrollTrigger-88CE02?style=for-the-badge&logo=greensock&logoColor=white" alt="GSAP">
+    <img src="https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white" alt="Tailwind CSS">
+    <img src="https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Vercel">
+  </p>
+
+  <br />
+
+  <p align="center">
+    An immersive, comic-inspired personal portfolio engineering experience built with <strong>React 18</strong>, <strong>TypeScript</strong>, <strong>Vite</strong>, <strong>GSAP</strong>, and <strong>Tailwind CSS</strong>. Features a signature <strong>zero-latency cursor spotlight mask reveal</strong> ("Behind the Mask"), <strong>dual counter-intersecting kinetic marquees</strong> with hover deceleration, <strong>physics-based silk pendulum hanging animations</strong>, an <strong>interactive skill matrix</strong>, and direct <strong>in-browser PDF resume delivery</strong>.
+  </p>
+
+  <br />
+
+  <p align="center">
+    <a href="#-features--technical-innovations"><strong>Explore Features »</strong></a>
+    ·
+    <a href="#-quick-start--local-development">Run Locally</a>
+    ·
+    <a href="#-architecture--directory-structure">Architecture</a>
+    ·
+    <a href="#-deploy-to-vercel">Deploy to Vercel</a>
+    ·
+    <a href="#-contact--connect">Connect</a>
+  </p>
+
+</div>
 
 ---
 
-## ⚡ Key Highlights & Features
+## 📑 Table of Contents
 
-1. **Dual-Layer Mask Spotlight Reveal**
-   - Stacks two high-resolution layers: the outer Spider-Man suit layer and the underlying real identity layer.
-   - Smooth 60fps cursor spotlight powered by GSAP `quickTo` with dynamic radial gradient mask interpolation.
-   - Elastic spring expansion (`elastic.out(1, 0.7)`) on hover, smoothly snapping back on mouse leave.
+- [🌟 Project Overview & Design Philosophy](#-project-overview--design-philosophy)
+- [⚡ Features & Technical Innovations](#-features--technical-innovations)
+  - [1. Dual-Layer Cursor Spotlight Mask Reveal](#1-dual-layer-cursor-spotlight-mask-reveal)
+  - [2. Dual Counter-Intersecting Kinetic Marquees](#2-dual-counter-intersecting-kinetic-marquees)
+  - [3. Spider-Silk Pendulum Physics](#3-spider-silk-pendulum-physics)
+  - [4. Interactive Technical Skills Matrix](#4-interactive-technical-skills-matrix)
+  - [5. Featured Projects Showcase](#5-featured-projects-showcase)
+  - [6. In-Browser PDF Resume Serving](#6-in-browser-pdf-resume-serving)
+  - [7. Interactive Contact Portal](#7-interactive-contact-portal)
+- [🛠️ Technology Stack](#️-technology-stack)
+- [🏛️ Architecture & Directory Structure](#️-architecture--directory-structure)
+- [🚀 Quick Start & Local Development](#-quick-start--local-development)
+- [☁️ Deploy to Vercel](#️-deploy-to-vercel)
+- [👨‍💻 About Aradhya Thate](#-about-aradhya-thate)
+- [📬 Contact & Connect](#-contact--connect)
+- [📄 License & Attribution](#-license--attribution)
 
-2. **Counter-Intersecting Kinetic Marquees**
-   - Dual 110vw ribbons overlapping at `+4°` and `-4°` angles scrolling in opposing directions.
-   - Features spider emblems and web graphics as custom separators.
-   - Interactive hover deceleration: automatically slows down to 10% speed on cursor enter for effortless readability.
+---
 
-3. **Spider-Silk Pendulum Physics**
-   - Suspended circular portrait in the About section drops `800px` on enter with elastic physics (`elastic.out(0.7, 0.4)`).
-   - Continuous pendular sway (`rotation: 2.5°`) mimicking a hanging silk thread.
-   - Grayscale-to-color bloom transition on hover with a pulsating red ambient glow.
+## 🌟 Project Overview & Design Philosophy
 
-4. **Interactive Technical Skills Matrix**
-   - Dynamic 2-column grid with horizontal left-to-right red slide wipes on hover.
-   - Inverts proficiency badges from white to black with contrasting typography.
-   - Hanging upside-down Spider-Man sways on silk in the top-right corner.
+The **Spider-Man Interactive Portfolio** merges high-performance front-end engineering with modern motion design and comic-book visual storytelling. 
 
-5. **Direct In-Browser PDF Resume Serving**
-   - Dedicated "Resume" button in the hero section that directly opens the official `Aradhya Thate.pdf` inside the browser's native PDF viewer.
+Drawing inspiration from the iconic superhero duality of Peter Parker and Spider-Man, the web experience is anchored around the theme of **"Behind the Mask"**:
+- An interactive, hardware-accelerated spotlight mask tracks the visitor's cursor across a full-bleed Hero canvas, allowing them to peel back the Spider-Man suit to reveal the engineer underneath.
+- Bold pop-art typography with hard comic drop-shadow offsets (`text-shadow: 4px 4px 0px #ef4444, 7px 7px 0px #a31515`) pays homage to Marvel comic aesthetics.
+- Custom hanging silk physics, diagonal kinetic marquee ribbons, and fluid hover-triggered horizontal card fills create an engaging, memorable digital presentation.
+
+All animations and interactions are engineered for **60+ FPS performance** using GSAP's optimized ticker and GPU compositor thread manipulations, eliminating unnecessary React re-renders.
+
+---
+
+## ⚡ Features & Technical Innovations
+
+### 1. Dual-Layer Cursor Spotlight Mask Reveal
+* **Zero-Latency Compositing**: Two identical, perfectly aligned visual layers are stacked in 3D coordinate space (`z-10` Identity Layer and `z-20` Spider-Man Costume Mask Layer).
+* **GSAP `quickTo` Physics**: Instead of standard React state management which triggers expensive re-render cascades, cursor coordinates are passed to GSAP `quickTo` tween functions (`ease: "power4.out"`, duration `0.3s`) and rendered via `gsap.ticker.add()`.
+* **Dynamic Radial Gradient Masking**:
+  $$\text{maskImage} = \text{radial-gradient}(\text{circle } \text{size}\text{ at } X\text{px } Y\text{px}, \text{rgba}(0,0,0,\alpha)\text{ 0\%}, \text{rgba}(0,0,0,0.85)\text{ 40\%}, \text{rgba}(0,0,0,1)\text{ 100\%})$$
+* **Elastic Reveal Transitions**: Hovering on the hero canvas expands the spotlight radius from `50px` to `700px` with an elastic spring (`elastic.out(1, 0.7)`), revealing the engineer beneath the mask. Leaving snaps back smoothly with `power4.inOut`.
+
+### 2. Dual Counter-Intersecting Kinetic Marquees
+* **Layered Angled Ribbons**: Spans `110vw` across the screen at opposing angles:
+  - **Top Ribbon (Web Red `#a31515`)**: Rotated at `+4°`, moving leftward (`x: "-50%"`) over 15s.
+  - **Bottom Ribbon (Black `#111111`)**: Rotated at `-4°`, moving rightward (`x: "0%"`) over 20s.
+* **Separators**: Alternates between vector spider symbols and custom web graphics.
+* **Interactive Hover Deceleration**: Entering the marquee section smoothly slows down both ribbons to **10% speed** (`timeScale: 0.1, duration: 0.8s`), enabling visitors to read and inspect items without disruption.
+
+### 3. Spider-Silk Pendulum Physics
+* **Suspended Portrait**: The circular profile picture in the About section drops `800px` down from off-screen using `elastic.out(0.7, 0.4)` upon scroll trigger.
+* **Continuous Sway**: Suspended by a 2px silk thread, the frame sways continuously (`rotation: 2.5°`, `transformOrigin: "top center"`).
+* **Grayscale-to-Color Bloom**: Starts in monochromatic grayscale and blooms into full vibrant color on cursor hover with a pulsing red ambient glow.
+* **Hanging & Crouching Spider-Man**: Custom high-res illustrations anchored across sections (hanging upside down in Skills & Contact, crouching in Projects) with independent sway and float timers.
+
+### 4. Interactive Technical Skills Matrix
+* **Horizontal Color Wipe**: Each skill card incorporates a hidden background layer (`bg-[#a31515] -translate-x-full`) that slides horizontally from left to right on hover.
+* **Inverted Badges**: Hovering transitions card text to white and inverts the proficiency badge from white background with dark text to solid black with white text.
+
+### 5. Featured Projects Showcase
+* **Direct Repository Links**: Curated cards showcasing personal projects with descriptions, technology tags, and external link indicators.
+* **Micro-Elevations**: 3D card lift (`hover:-translate-y-1`), red accent border reveal, and custom drop shadows on hover.
+
+### 6. In-Browser PDF Resume Serving
+* **Native PDF Integration**: The Hero section features a dedicated **Resume** button.
+* **Direct Viewer Launch**: Pre-configured to directly launch the official `Aradhya Thate.pdf` file in a new tab using the browser's native PDF viewing engine without broken local links.
+
+### 7. Interactive Contact Portal
+* **Clean Modern Form**: Comic-inspired placeholder typography (`Peter Parker`, `peter@stark.com`).
+* **Real-time Feedback**: Includes an animated confirmation state (`✓ Message Sent!`) with bounce physics upon submission.
 
 ---
 
 ## 🛠️ Technology Stack
 
-- **Framework**: React 18
-- **Language**: TypeScript
-- **Bundler**: Vite
-- **Motion & Physics**: GSAP (GreenSock) Core, ScrollTrigger, `quickTo`, and `ticker`
-- **Styling**: Tailwind CSS & Custom Comic Drop-Shadow Tokens
-- **Fonts**: Outfit & JetBrains Mono (via Google Fonts)
+| Layer | Technologies |
+| :--- | :--- |
+| **Core Framework** | [React 18](https://react.dev/) & [TypeScript](https://www.typescriptlang.org/) |
+| **Build Tooling** | [Vite 5](https://vitejs.dev/) |
+| **Animation & Physics** | [GSAP 3](https://gsap.com/) (Core, ScrollTrigger, `quickTo`, `ticker`) |
+| **Styling** | [Tailwind CSS](https://tailwindcss.com/) & Custom Comic Shadow Design Tokens |
+| **Typography** | `Outfit` (Headings & Body) and `JetBrains Mono` (Badges & Code) via Google Fonts |
+| **Deployment** | [Vercel](https://vercel.com/) |
 
 ---
 
-## 🚀 Getting Started (Local Development)
+## 🏛️ Architecture & Directory Structure
 
-### Prerequisites
-- Node.js (v18 or higher)
-- npm or pnpm or yarn
-
-### Installation
-```bash
-# Clone the repository
-git clone https://github.com/aradhyathate/Spiderman-Portfolio.git
-
-# Navigate into the project folder
-cd "Spiderman Portfolio"
-
-# Install dependencies
-npm install
-
-# Start local development server
-npm run dev
+```
+Spiderman Portfolio/
+├── public/
+│   ├── Aradhya Thate.pdf          # Official Resume PDF
+│   ├── Aradhya-Thate.pdf          # URL-encoded alternative
+│   ├── favicon.svg                # Spider-Man vector mask favicon
+│   └── assets/                    # Graphic overlays & illustrations
+│       ├── image-1-fYP2o7gg.png   # Spider-Man suit mask layer
+│       ├── image-2-aradhya.png    # Aradhya hero reveal layer
+│       ├── mypic-aradhya.png      # About section circular portrait
+│       ├── spydy_hang-Cac1gK30.png# Upside-down hanging Spider-Man
+│       ├── spydy_stand-BwBM-zCr.png# Crouching superhero Spider-Man
+│       ├── spydy-DLbFrGCQ.png     # Spider emblem separator icon
+│       └── web1-770H2sSx.png      # Corner & background spiderwebs
+│
+├── src/
+│   ├── main.tsx                   # React root mount
+│   ├── App.tsx                    # Top-level application layout
+│   ├── index.css                  # Compiled styles, font imports & utilities
+│   ├── vite-env.d.ts              # Vite TypeScript declarations
+│   └── spydy/                     # Modular component architecture
+│       ├── Navbar.tsx             # Fixed glassmorphic navigation bar
+│       ├── Hero.tsx               # Dual-layer mask spotlight & kinetic marquees
+│       ├── About.tsx              # Pendulum profile & primary tech stack
+│       ├── Skills.tsx             # 2-column skills matrix with slide wipe
+│       ├── Projects.tsx           # Featured project showcase
+│       ├── Contact.tsx            # Interactive contact form & socials
+│       └── index.ts               # Clean component exports
+│
+├── index.html                     # HTML5 template with font & favicon links
+├── package.json                   # Dependencies and scripts
+├── vite.config.ts                 # Vite bundler configuration
+├── tsconfig.json                  # TypeScript compiler settings
+└── .gitignore                     # Git ignore rules
 ```
 
-Visit `http://localhost:5173/` in your browser.
-
 ---
 
-## 📦 Build for Production
+## 🚀 Quick Start & Local Development
 
+### Prerequisites
+Make sure you have **Node.js** (v18 or newer) and **npm** installed on your machine.
+
+### 1. Clone the Repository
+```bash
+git clone https://github.com/aradhyathate/Spiderman---Portfolio.git
+cd "Spiderman---Portfolio"
+```
+
+### 2. Install Dependencies
+```bash
+npm install
+```
+
+### 3. Start Development Server
+```bash
+npm run dev
+```
+Open your browser and navigate to `http://localhost:5173/` (or the port displayed in your terminal).
+
+### 4. Build for Production
 ```bash
 npm run build
 ```
-This bundles the optimized production files into the `/dist` directory.
-
-You can preview the production build locally:
-```bash
-npm run preview
-```
+The compiled, production-ready assets will be generated inside the `/dist` directory.
 
 ---
 
-## ☁️ Deploy to Vercel (One-Click)
+## ☁️ Deploy to Vercel
 
-1. Push your code to a new GitHub repository:
-   ```bash
-   git init
-   git add .
-   git commit -m "feat: initial commit for Spider-Man portfolio"
-   git branch -M main
-   git remote add origin https://github.com/aradhyathate/<your-repo-name>.git
-   git push -u origin main
-   ```
-2. Go to [Vercel](https://vercel.com/) and click **"Add New..." -> "Project"**.
-3. Import your GitHub repository.
-4. Framework Preset will be automatically detected as **Vite**.
-5. Click **"Deploy"**. The site will be live on your custom `.vercel.app` domain in under 30 seconds!
+This project is fully optimized for **zero-configuration deployment on Vercel**:
+
+1. Fork or push this repository to your GitHub account.
+2. Visit **[vercel.com/new](https://vercel.com/new)**.
+3. Import the **`Spiderman---Portfolio`** repository.
+4. Vercel will automatically detect the settings:
+   - **Framework Preset**: `Vite`
+   - **Build Command**: `vite build`
+   - **Output Directory**: `dist`
+5. Click **Deploy**. Your site will be live worldwide in under 30 seconds!
 
 ---
 
-## 📄 License & Attribution
+## 👨‍💻 About Aradhya Thate
 
-Designed & Engineered by **Aradhya Thate**.  
-Inspired by Marvel's Spider-Man.
+I am a **Computer Science (Artificial Intelligence)** undergraduate at **G H Raisoni College of Engineering and Management, Pune** (CGPA: **8.40**), and the **Technical Head at Club ProbCoder**.
+
+As a passionate **Front-End Developer**, **UI/UX Designer**, and **Jr. Java Developer**, I operate at the intersection of aesthetic design and software engineering. I build fluid digital experiences—from responsive web applications using **React & JavaScript** to robust desktop **Java & Swing** systems with **MySQL** database connectivity.
+
+---
+
+## 📬 Contact & Connect
+
+- 🌐 **Portfolio**: [https://github.com/aradhyathate/Spiderman---Portfolio](https://github.com/aradhyathate/Spiderman---Portfolio)
+- 💼 **LinkedIn**: [linkedin.com/in/aradhya-thate-5a1848302](https://www.linkedin.com/in/aradhya-thate-5a1848302/)
+- 💻 **GitHub**: [github.com/aradhyathate](https://github.com/aradhyathate)
+- 🐦 **Twitter / X**: [@ThateAradhya](https://x.com/ThateAradhya)
+- 📸 **Instagram**: [@aradhya_thate_](https://www.instagram.com/aradhya_thate_)
+- 📧 **Email**: [thatearadhya@gmail.com](mailto:thatearadhya@gmail.com)
+
+---
+
+<div align="center">
+  <sub>Designed & Engineered with ❤️ by <strong>Aradhya Thate</strong> • Inspired by Marvel's Spider-Man</sub>
+</div>
