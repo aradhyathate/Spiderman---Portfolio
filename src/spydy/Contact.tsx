@@ -169,7 +169,7 @@ export const Contact: React.FC = () => {
               Message Sent!
             </h3>
             <p className="text-sm text-gray-600 font-medium max-w-md">
-              Thanks for reaching out! Your message has been sent directly to <strong className="text-[#a31515]">thatearadhya@gmail.com</strong>. Aradhya will get back to you shortly.
+              Thanks for reaching out! Your message has been sent.
             </p>
           </div>
         ) : (
