@@ -14,7 +14,15 @@ export const Contact: React.FC = () => {
   const webRef = useRef<HTMLImageElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
   const spiderRef = useRef<HTMLDivElement>(null);
+
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    message: "",
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [statusMessage, setStatusMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -50,13 +58,57 @@ export const Contact: React.FC = () => {
     return () => ctx.revert();
   }, []);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
-    setTimeout(() => setSubmitted(false), 4000);
+    if (isSubmitting) return;
+
+    setIsSubmitting(true);
+    setStatusMessage(null);
+
+    try {
+      const response = await fetch("https://formsubmit.co/ajax/thatearadhya@gmail.com", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          message: formData.message,
+          _subject: `🕷️ Spider-Man Portfolio: Message from ${formData.name}`,
+          _template: "table",
+          _captcha: "false",
+        }),
+      });
+
+      const data = await response.json().catch(() => null);
+
+      if (response.ok || (data && (data.success === "true" || data.success === true))) {
+        setSubmitted(true);
+        setFormData({ name: "", email: "", message: "" });
+        setTimeout(() => setSubmitted(false), 6000);
+      } else {
+        throw new Error(data?.message || "Failed to send message");
+      }
+    } catch (err: any) {
+      console.error("Contact Form Submission Error:", err);
+      setStatusMessage({
+        type: "error",
+        text: "Could not send message automatically. Please reach out directly to thatearadhya@gmail.com.",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const socials = [
+    { name: "Email", url: "mailto:thatearadhya@gmail.com" },
     { name: "LinkedIn", url: "https://www.linkedin.com/in/aradhya-thate-5a1848302/" },
     { name: "GitHub", url: "https://github.com/aradhyathate" },
     { name: "Twitter / X", url: "https://x.com/ThateAradhya" },
@@ -116,12 +168,23 @@ export const Contact: React.FC = () => {
             <h3 className="text-xl font-black uppercase tracking-tight text-gray-900 mb-2">
               Message Sent!
             </h3>
-            <p className="text-sm text-gray-600 font-medium">
-              Thanks for reaching out, Aradhya will get back to you shortly.
+            <p className="text-sm text-gray-600 font-medium max-w-md">
+              Thanks for reaching out! Your message has been sent directly to <strong className="text-[#a31515]">thatearadhya@gmail.com</strong>. Aradhya will get back to you shortly.
             </p>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+            {statusMessage && (
+              <div
+                className={`p-3 rounded-xl text-xs font-bold ${
+                  statusMessage.type === "error"
+                    ? "bg-red-50 text-red-700 border border-red-200"
+                    : "bg-green-50 text-green-700 border border-green-200"
+                }`}
+              >
+                {statusMessage.text}
+              </div>
+            )}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="flex flex-col gap-1.5">
                 <label className="text-xs font-bold uppercase tracking-wider text-gray-600">
@@ -130,8 +193,12 @@ export const Contact: React.FC = () => {
                 <input
                   required
                   type="text"
+                  name="name"
+                  value={formData.name}
+                  onChange={handleChange}
                   placeholder="Peter Parker"
-                  className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-sm font-medium focus:outline-none focus:border-[#a31515] focus:ring-1 focus:ring-[#a31515] transition-all"
+                  disabled={isSubmitting}
+                  className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-sm font-medium focus:outline-none focus:border-[#a31515] focus:ring-1 focus:ring-[#a31515] transition-all disabled:opacity-60"
                 />
               </div>
 
@@ -142,8 +209,12 @@ export const Contact: React.FC = () => {
                 <input
                   required
                   type="email"
+                  name="email"
+                  value={formData.email}
+                  onChange={handleChange}
                   placeholder="peter@stark.com"
-                  className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-sm font-medium focus:outline-none focus:border-[#a31515] focus:ring-1 focus:ring-[#a31515] transition-all"
+                  disabled={isSubmitting}
+                  className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-sm font-medium focus:outline-none focus:border-[#a31515] focus:ring-1 focus:ring-[#a31515] transition-all disabled:opacity-60"
                 />
               </div>
             </div>
@@ -155,16 +226,33 @@ export const Contact: React.FC = () => {
               <textarea
                 required
                 rows={4}
+                name="message"
+                value={formData.message}
+                onChange={handleChange}
                 placeholder="Let's build something amazing together..."
-                className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-sm font-medium focus:outline-none focus:border-[#a31515] focus:ring-1 focus:ring-[#a31515] transition-all resize-none"
+                disabled={isSubmitting}
+                className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-sm font-medium focus:outline-none focus:border-[#a31515] focus:ring-1 focus:ring-[#a31515] transition-all resize-none disabled:opacity-60"
               />
             </div>
 
             <button
               type="submit"
-              className="w-full bg-[#a31515] hover:bg-[#7a0f0f] text-white py-3.5 rounded-xl font-bold uppercase text-xs tracking-widest transition-all duration-300 shadow-[0_4px_15px_rgba(163,21,21,0.3)] hover:shadow-[0_6px_20px_rgba(163,21,21,0.5)] cursor-pointer mt-2"
+              disabled={isSubmitting}
+              className={`w-full bg-[#a31515] hover:bg-[#7a0f0f] text-white py-3.5 rounded-xl font-bold uppercase text-xs tracking-widest transition-all duration-300 shadow-[0_4px_15px_rgba(163,21,21,0.3)] hover:shadow-[0_6px_20px_rgba(163,21,21,0.5)] cursor-pointer mt-2 flex items-center justify-center gap-2 ${
+                isSubmitting ? "opacity-75 cursor-not-allowed" : ""
+              }`}
             >
-              Send Message
+              {isSubmitting ? (
+                <>
+                  <svg className="animate-spin h-4 w-4 text-white" viewBox="0 0 24 24" fill="none">
+                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+                  </svg>
+                  Sending Message...
+                </>
+              ) : (
+                "Send Message"
+              )}
             </button>
           </form>
         )}

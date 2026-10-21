@@ -117,6 +117,7 @@ All animations and interactions are engineered for **60+ FPS performance** using
 
 ### 7. Interactive Contact Portal
 * **Clean Modern Form**: Comic-inspired placeholder typography (`Peter Parker`, `peter@stark.com`).
+* **Direct Email Delivery**: Form submissions are dispatched directly to `thatearadhya@gmail.com` with formatted message tables and spam protection.
 * **Real-time Feedback**: Includes an animated confirmation state (`✓ Message Sent!`) with bounce physics upon submission.
 
 ---
