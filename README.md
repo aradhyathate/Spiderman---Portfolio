@@ -50,6 +50,7 @@
 ## 📑 Table of Contents
 
 - [🌟 Project Overview & Design Philosophy](#-project-overview--design-philosophy)
+- [📐 System Architecture](#-system-architecture)
 - [⚡ Features & Technical Innovations](#-features--technical-innovations)
   - [1. Dual-Layer Cursor Spotlight Mask Reveal](#1-dual-layer-cursor-spotlight-mask-reveal)
   - [2. Dual Counter-Intersecting Kinetic Marquees](#2-dual-counter-intersecting-kinetic-marquees)
@@ -78,6 +79,52 @@ Drawing inspiration from the iconic superhero duality of Peter Parker and Spider
 - Custom hanging silk physics, diagonal kinetic marquee ribbons, and fluid hover-triggered horizontal card fills create an engaging, memorable digital presentation.
 
 All animations and interactions are engineered for **60+ FPS performance** using GSAP's optimized ticker and GPU compositor thread manipulations, eliminating unnecessary React re-renders.
+
+---
+
+## 📐 System Architecture
+
+```mermaid
+flowchart LR
+  subgraph Host["Edge Hosting & Build (Vercel CDN)"]
+    GH["GitHub Repository\n(main auto-deploy)"]
+    VITE["Vite 5 Build Pipeline\n(dist/ · JS + Tailwind CSS)"]
+    ASSETS["Static Public Assets\n(Artwork · SVG · Web Overlays)"]
+    PDF["Resume PDF Asset\n(/Aradhya Thate.pdf)"]
+  end
+
+  subgraph Client["Browser Client (React 18 + TypeScript SPA)"]
+    HERO["Hero & Marquee Layer\n(Dual-Layer Mask Reveal)"]
+    UI["Portfolio Sections\n(Navbar · About · Skills · Projects)"]
+    CONTACT["Contact Portal\n(Controlled Form + Validation)"]
+  end
+
+  subgraph Motion["Animation Engine (GSAP 3)"]
+    TICKER["quickTo + gsap.ticker\n(Zero-Latency Radial Mask)"]
+    SCROLL["ScrollTrigger Timelines\n(Pendulum Physics + Reveals)"]
+  end
+
+  subgraph External["External Services"]
+    FONTS["Google Fonts CDN\n(Outfit · JetBrains Mono)"]
+    FS["FormSubmit AJAX API\n(Table Template + Spam Check)"]
+    INBOX[("Developer Inbox\nthatearadhya@gmail.com")]
+    LINKS["External Project Links\n(GitHub · Live Demos)"]
+  end
+
+  GH -- "Push Triggers Build" --> VITE
+  VITE -- "HTML / JS / CSS" --> UI
+  ASSETS -- "PNG / SVG" --> HERO
+  ASSETS -- "PNG / SVG" --> UI
+  PDF -- "New Tab Viewer" --> HERO
+  FONTS -- "Webfonts" --> UI
+  HERO -- "Cursor Coordinates" --> TICKER
+  TICKER -- "maskImage Style" --> HERO
+  UI -- "Viewport Scroll" --> SCROLL
+  SCROLL -- "GPU Transforms" --> UI
+  UI -- "Open Repo / Demo" --> LINKS
+  CONTACT -- "HTTPS POST JSON" --> FS
+  FS -- "Formatted Email" --> INBOX
+```
 
 ---
 
