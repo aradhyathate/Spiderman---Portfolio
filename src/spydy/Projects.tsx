@@ -21,10 +21,10 @@ const projects = [
     link: "https://github.com/aradhyathate/BankManagementSystem",
   },
   {
-    title: "TechPilot Gaming Gear",
-    description: "Modern retail e-commerce storefront featuring responsive product showcases, dynamic cart interfaces, and interactive modals for high-performance accessories.",
-    tags: ["HTML5", "CSS3", "JavaScript", "Bootstrap 5"],
-    link: "https://techpilot-gaming-gear-and-accessori.vercel.app",
+    title: "CampusDate",
+    description: "Exclusive verified-student campus dating PWA featuring OTP/OAuth onboarding, private Student ID uploads, a 3-slot message request economy, and real-time 1-on-1 chat.",
+    tags: ["Next.js 16", "React 19", "Supabase", "Tailwind CSS"],
+    link: "https://campusdate-taupe.vercel.app/main",
   },
   {
     title: "Space Invaders Arcade",
@@ -39,10 +39,10 @@ const projects = [
     link: "https://github.com/aradhyathate",
   },
   {
-    title: "Creative Developer Showcase",
-    description: "A responsive developer showcase focusing on clean component architecture, accessible UI design tokens, and fluid interactive transitions.",
-    tags: ["React 18", "JavaScript", "Tailwind CSS", "Figma"],
-    link: "https://github.com/aradhyathate/Personal---Porfolio",
+    title: "J.A.R.V.I.S. AI Assistant",
+    description: "Iron Man-inspired AI desktop assistant powered by Groq and Cohere with continuous voice control, real-time web intelligence, computer vision, aircraft radar, and a PyQt5 HUD.",
+    tags: ["Python", "PyQt5", "Groq", "Cohere"],
+    link: "https://github.com/aradhyathate/Jarvis-",
   },
 ];
 
