@@ -1,5 +1,5 @@
 import React from "react";
-import { Navbar, Hero, About, Skills, Projects, Contact } from "./spydy";
+import { Navbar, Hero, About, Skills, Experience, Projects, Contact } from "./spydy";
 
 const App: React.FC = () => {
   return (
@@ -8,6 +8,7 @@ const App: React.FC = () => {
       <Hero />
       <About />
       <Skills />
+      <Experience />
       <Projects />
       <Contact />
     </div>

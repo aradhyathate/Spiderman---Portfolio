@@ -35,7 +35,7 @@ export const Navbar: React.FC = () => {
         {/* Top-Right Corner Navigation Links */}
         <div className="flex items-center gap-8">
           <div className="hidden md:flex items-center gap-8">
-            {["About", "Skills", "Projects", "Contact"].map((item) => (
+            {["About", "Skills", "Experience", "Projects", "Contact"].map((item) => (
               <a
                 key={item}
                 href={`#${item.toLowerCase()}`}
